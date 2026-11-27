@@ -27,6 +27,8 @@ for c, n, cat, nav, px, r in rows:
     by.setdefault(cat, []).append(r)
 cat_rows = sorted([(k, len(v), st.median(v)) for k, v in by.items()], key=lambda x: -x[2])
 
+px_date = con.execute("SELECT MAX(trade_date) FROM reit_quote").fetchone()[0]
+
 trs = "".join(
     f'<tr><td class="code">{c}</td><td>{n}</td><td>{cat}</td><td class="r">{nav:.4f}</td>'
     f'<td class="r">{px:.3f}</td><td class="r">{r:.3f}</td>'
@@ -66,7 +68,7 @@ td.code{{font-family:ui-monospace,Menlo,monospace;color:var(--b);font-weight:600
 .tag{{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--b);font-size:11px;margin-right:4px}}
 </style></head><body><div class="wrap">
 <h1>REITs P/NAV <em>· 校验</em></h1>
-<div class="sub">NAV 取自 2025 年报「期末基金份额净值」（已抽查 3 只核对列位无误）｜价格取 2026-11-02 收盘</div>
+<div class="sub">NAV 取自 2025 年报「期末基金份额净值」（基准日 2025-12-31，已抽查 3 只核对列位无误）｜价格取 {px_date} 收盘</div>
 <div class="kpis">
   <div class="kpi"><div class="k">样本</div><div class="v">{len(rows)}</div><div class="s">有 NAV 的基金</div></div>
   <div class="kpi"><div class="k">中位数</div><div class="v">{med:.2f}</div><div class="s">P/NAV</div></div>
@@ -82,7 +84,7 @@ td.code{{font-family:ui-monospace,Menlo,monospace;color:var(--b);font-weight:600
 <th class="r">P/NAV</th><th class="r">偏离</th></tr></thead><tbody>{trs}</tbody></table></div>
 <div class="foot">
 <span class="tag">校验结论</span>NAV 列位已抽查 3 只（180105/508058/180102），抽取值与年报第一列一致，非抽取错误。<br>
-<span class="tag">时点差</span>NAV 为 2025-12-31，价格为 2026-11-02，间隔 10 个月；期间分红会降低 NAV，使 P/NAV 被动抬高。<br>
+<span class="tag">时点差</span>NAV 为 2025-12-31、价格为 {px_date}，间隔约 11 个月；期间分红会降低 NAV，使 P/NAV 被动抬高，读折溢价先看这条。<br>
 <span class="tag">极端值</span>偏离 ±50% 的 {len(extreme)} 只，需核查是否发生过扩募/大额分红，不宜直接当估值结论使用。
 </div></div></body></html>"""
 open(OUT, "w", encoding="utf-8").write(html)

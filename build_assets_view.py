@@ -24,6 +24,7 @@ FROM reit_asset a JOIN reit_fund f ON f.fund_code=a.fund_code
 ORDER BY (SELECT SUM(valuation_yi) FROM reit_asset WHERE fund_code=a.fund_code) DESC, a.valuation_yi DESC""").fetchall()
 
 tot_n = sum(x[4] for x in funds)
+n_rent = sum(1 for a in assets if a[5] not in (None, 0))
 tot_val = round(sum(x[5] or 0 for x in funds), 2)
 avg_occ = round(sum(x[7] or 0 for x in funds if x[7]) / max(1, len([x for x in funds if x[7]])), 1)
 wcap_all = round(sum((x[5] or 0) * (x[6] or 0) for x in funds) / max(tot_val, 0.01), 2)
@@ -77,7 +78,7 @@ td.pn{{max-width:260px}}
 .tag{{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--b);font-size:11px;margin-right:4px}}
 </style></head><body><div class="wrap">
 <h1>REITs 底层资产明细 <em>· 全市场</em></h1>
-<div class="sub">覆盖 93 只 / 187 个底层资产｜数据来自招募说明书 PDF 抽取｜估值单位亿元（评估基准日）｜出租率为最近一年期末</div>
+<div class="sub">覆盖 {len(funds)} 只 / {len(assets)} 个底层资产｜数据来自招募说明书 PDF 抽取｜估值单位亿元（评估基准日）｜出租率为最近一年期末</div>
 <div class="kpis">
   <div class="kpi"><div class="k">基金</div><div class="v">{len(funds)}</div><div class="s">覆盖全业态</div></div>
   <div class="kpi"><div class="k">底层资产</div><div class="v">{tot_n}</div><div class="s">个</div></div>
@@ -96,7 +97,7 @@ td.pn{{max-width:260px}}
 <tbody>{rows_a}</tbody></table></div>
 <div class="foot">
 <span class="tag">来源</span>招募说明书（reit_doc.doc_type='招募书'，取页数≥50 的最新版本）；抽取后逐数回验原文，万元↔亿元换算自动识别。<br>
-<span class="tag">缺口</span>可租面积 37/187（多数招募书只给建筑面积）；高速/能源/水利类无"出租率"（不适用）；租户集中度仅产权类披露。<br>
+<span class="tag">缺口</span>可租面积 {n_rent}/{len(assets)}（多数招募书只给建筑面积）；高速/能源/水利类无"出租率"（不适用）；租户集中度仅产权类披露。<br>
 <span class="tag">口径</span>出租率为最近一年期末值；Cap Rate 为评估报告 2026 年预测值；估值合计不等于基金市值（市值见行情表）。
 </div>
 </div></body></html>"""

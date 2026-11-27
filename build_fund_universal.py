@@ -11,6 +11,7 @@ os.makedirs(OUTDIR, exist_ok=True)
 
 con = sqlite3.connect(DB)
 q = lambda s, *p: con.execute(s, p).fetchall()
+cut = con.execute("SELECT MAX(trade_date) FROM reit_quote").fetchone()[0]
 
 
 def fmt(v, d=2, suf=""):
@@ -183,7 +184,7 @@ td.v{{font-weight:600}} td.ref{{color:#6b7772;font-size:11px}}
 .tag{{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--b);font-size:10.5px;margin-right:4px}}
 </style></head><body><div class="wrap">
 <h1>{f[0]} <em>· 研究卡</em></h1>
-<div class="sub">{code}｜{f[4]}·{f[5] or "—"}｜{f[6] or "—"}｜上市 {f[2] or "—"}｜数据截至 2026-11-02</div>
+<div class="sub">{code}｜{f[4]}·{f[5] or "—"}｜{f[6] or "—"}｜上市 {f[2] or "—"}｜数据截至 {cut}</div>
 <div class="kpis">
   <div class="kpi"><div class="k">评估值</div><div class="v">{fmt(val_sum)}<span style="font-size:12px"> 亿</span></div><div class="s">{len(A)} 个资产</div></div>
   <div class="kpi"><div class="k">年化分派率</div><div class="v">{fmt(fi[5],2)}<span style="font-size:12px">%</span></div><div class="s">{fi[0] or "—"}</div></div>
@@ -224,4 +225,4 @@ if __name__ == "__main__":
             n += 1
         except Exception as e:
             print("fail", c, str(e)[:60])
-    print("generated", n, "cards ->", OUTDIR)
+print("generated", n, "cards ->", OUTDIR)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_quarterly_view.py — 季报看板（S3 首批）"""
+"""build_quarterly_view.py — 季报看板（全市场最近一期）"""
 import os
 import sqlite3
 
@@ -79,7 +79,7 @@ td.code{{font-family:ui-monospace,Menlo,monospace;color:var(--b);font-weight:600
 .tag{{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--b);font-size:11px;margin-right:4px}}
 </style></head><body><div class="wrap">
 <h1>REITs 季报看板 <em>· 2026Q3</em></h1>
-<div class="sub">S3 首批：7 只商业不动产（首份季报）+ 4 只长历史（4 季序列）｜金额单位亿元｜分派率为季报披露的年化现金流分派率</div>
+<div class="sub">全部已上市基金最近一期季报（91 只有数 / 4 季序列 71 只）｜金额单位亿元｜分派率为季报披露的年化现金流分派率（市值口径）</div>
 <div class="card"><h3>2026Q3 年化现金流分派率（全部已抽样本，{len([r for r in q3 if r[6]])} 只有数）</h3>{bars}
 <div class="note">注：浙商沪杭甬（508001）为特许经营权类，分派率含本金返还，不可与产权类直接比较。</div></div>
 <div class="card"><h3>商业不动产 2026Q3 明细（{len(q3_comm)} 只）</h3>

@@ -314,8 +314,8 @@ tr.dup{{background:#fffdf5}}
 .tag{{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--brand);font-size:11px;margin-right:4px}}
 </style></head><body><div class="wrap">
 <h1>REITs 项目表 <em>· S0 合并版</em></h1>
-<div class="sub">源① <code>wqm12/C-REITs</code> 项目定位表（截至 2026-10-30：已上市 94 / 未上市 49）
-｜源② <code>ckhu/c-reits_crawler</code> 基金主数据（94 只，11 月初）｜按六位代码合并，未上市同名项已标记待核</div>
+<div class="sub">源① <code>wqm12/C-REITs</code> 项目定位表 + 源② <code>ckhu/c-reits_crawler</code> 基金主数据（两源当日快照）
+｜按六位代码合并，未上市同名项已标记待核｜合并 {st['total']} 行，其中已上市 {st['listed']}</div>
 <div class="kpis">{kpi_html}</div>
 <div class="grid">
 <div class="card"><h3>资产类型（{st["asset_types"]} 类）</h3>{type_html}</div>
