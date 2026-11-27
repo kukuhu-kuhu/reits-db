@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>汇添富上海地产 · 数据资产</title>
+<style>
+:root{--b:#176b75;--bg:#f3f3ef;--ink:#202a30;--line:#e2e6e2;--soft:#e8efee;--gold:#f2c14e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
+h1{font-size:26px;margin:0 0 4px} h1 em{font-style:normal;color:var(--b)}
+.sub{color:#6b7772;font-size:13px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.kpi .k{font-size:11.5px;color:#6b7772} .kpi .v{font-size:23px;font-weight:700;color:var(--b);line-height:1.3}
+.kpi .s{font-size:10.5px;color:#8a948f}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:14px;color:#3c4a45}
+.card h3 i{font-style:normal;color:#8a948f;font-weight:400;font-size:12px;margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 9px;background:#f7f8f5;color:#4a5852;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid #f0f2ee}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#6b7772}
+td.ctx{font-size:11px;color:#8a948f;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.t{max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:4px 0}
+.flow b{background:var(--soft);color:var(--b);border-radius:6px;padding:6px 10px;font-weight:600}
+.flow i{color:#b9c2bd;font-style:normal}
+.chip{display:inline-block;background:#f3f6f4;border:1px solid var(--line);border-radius:99px;
+padding:3px 10px;margin:3px 6px 3px 0;font-size:11.5px;color:#3c4a45}
+.foot{font-size:11.5px;color:#8a948f;line-height:1.9}
+.tag{display:inline-block;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--b);font-size:11px;margin-right:4px}
+.hit{color:#2e7d5b;font-weight:600}
+</style></head><body><div class="wrap">
+<h1>汇添富上海地产 <em>· 数据资产卡</em></h1>
+<div class="sub">508600｜商业不动产｜上海｜上市 2026-06-18｜本页只讲“库里存了什么、能不能对回原文”，不做投资结论</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">原始文件</div><div class="v">2</div><div class="s">本地 PDF</div></div>
+  <div class="kpi"><div class="k">公告索引</div><div class="v">49</div><div class="s">条（含链接）</div></div>
+  <div class="kpi"><div class="k">全文入库</div><div class="v">95.5<span style="font-size:13px">万字</span></div><div class="s">2 份</div></div>
+  <div class="kpi"><div class="k">底层资产</div><div class="v">2</div><div class="s">结构化字段 8 个/个</div></div>
+  <div class="kpi"><div class="k">日行情</div><div class="v">91</div><div class="s">2026-06-18 起</div></div>
+  <div class="kpi"><div class="k">数字可溯源</div><div class="v hit">11/13</div><div class="s">回原文定位</div></div>
+</div>
+
+<div class="card"><h3>数据血缘 <i>从原始文件到指标，三层可追</i></h3>
+<div class="flow"><b>原始 PDF（2 份 / 95 万字）</b><i>→</i>
+<b>reit_doc（49 条公告索引）</b><i>→</i>
+<b>reit_fulltext（全文 + FTS）</b><i>→</i>
+<b>reit_asset / reit_fin / reit_forecast</b><i>→</i>
+<b>指标</b></div>
+<div class="flow" style="margin-top:8px;color:#6b7772">
+<i>每一行都带 <span class="mono">source_doc</span>，可从指标反查到 doc_id、公告 URL、PDF 页码。</i></div>
+</div>
+
+<div class="card"><h3>指标级溯源 <i>11/13 项已在原文定位到页码</i></h3>
+<table><thead><tr><th>指标</th><th class="r">值</th><th>来源文档</th><th>doc_id</th><th class="r">页码</th><th>原文片段</th></tr></thead>
+<tbody><tr><td>鼎保大厦·估值</td><td class="r">17.72 亿</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.32</td><td class="ctx">时点2025年12月31日剩余使用年限为29.27年评估方法收益法收益法估值规模17.72亿元19.17亿元评估增值率41.68%8.96%</td></tr><tr><td>鼎保大厦·建面</td><td class="r">74,570 ㎡</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.29</td><td class="ctx">、办公用房总用地面积：16190平方米建筑面积和可供出租或者经营使用面积建筑面积74570.42平方米；可供出租面积51393.80平方米建</td></tr><tr><td>鼎保大厦·CapRate</td><td class="r">5.31%</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.32</td><td class="ctx">长率-0.25%-0.32%折现率5.0%5.0%Caprate预测值2026年5.31%；2027年5.49%2026年5.60%；202</td></tr><tr><td>鼎博大厦·估值</td><td class="r">19.17 亿</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.32</td><td class="ctx">12月31日剩余使用年限为29.27年评估方法收益法收益法估值规模17.72亿元19.17亿元评估增值率41.68%8.96%预测现金流年复</td></tr><tr><td>鼎博大厦·建面</td><td class="r">98,757 ㎡</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.29</td><td class="ctx">用面积建筑面积74570.42平方米；可供出租面积51393.80平方米建筑面积98756.56平方米；可供出租面积59559.40平方米开</td></tr><tr><td>鼎博大厦·CapRate</td><td class="r">5.6%</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.32</td><td class="ctx">5.0%Caprate预测值2026年5.31%；2027年5.49%2026年5.60%；2027年5.67%</td></tr><tr><td>Q3 基金收入</td><td class="r">0.4993 亿</td><td>季报</td><td class="mono">508600_8418fbfad3cd1c9d</td><td class="r">—</td><td class="ctx"></td></tr><tr><td>Q3 可供分配</td><td class="r">0.4644 亿</td><td>季报</td><td class="mono">508600_8418fbfad3cd1c9d</td><td class="r">p.5</td><td class="ctx">.1本报告期的可供分配金额单位：人民币元期间可供分配金额单位可供分配金额备注本期46440197.100.0464-本年累计86681693</td></tr><tr><td>Q3 年化分派率</td><td class="r">7.47%</td><td>季报</td><td class="mono">508600_8418fbfad3cd1c9d</td><td class="r">p.4</td><td class="ctx">3676443.584.本期现金流分派率（%）1.335.年化现金流分派率（%）7.47注：①本期收入指不动产基金合并利润表中的本期营业收入</td></tr><tr><td>2026 预测分派率</td><td class="r">4.75%</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.28</td><td class="ctx">亿元）38.49不动产项目估值（亿元）36.89净现金流分派率/IRR2026年4.75%，2027年4.87%基金收益预计分配频率和分配比</td></tr><tr><td>2027 预测分派率</td><td class="r">4.87%</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.28</td><td class="ctx">项目估值（亿元）36.89净现金流分派率/IRR2026年4.75%，2027年4.87%基金收益预计分配频率和分配比例每年不少于1次，收益</td></tr><tr><td>发行规模</td><td class="r">38.49 亿</td><td>招募书</td><td class="mono">508600_56a2b0d3de05d2d3</td><td class="r">p.4</td><td class="ctx">式商业不动产证券投资基金不动产项目名称鼎保大厦项目、鼎博大厦项目（预计）募集规模38.49亿元上市的证券交易所上海证券交易所基金管理人汇添富</td></tr><tr><td>基金份额</td><td class="r">10 亿份</td><td>上市公告</td><td class="mono">508600_69b9291d3a1a65b7</td><td class="r">—</td><td class="ctx"></td></tr></tbody></table></div>
+
+<div class="card"><h3>原始文件清单 <i>共 49 条，展示最近 12 条</i></h3>
+<table><thead><tr><th>类型</th><th>标题</th><th>日期</th><th>本地</th></tr></thead><tbody><tr><td>季报</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金2026年度第3季度报告</td><td>2026-10-27</td><td class="mono">本地 ✓</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金详式权益变动报告书</td><td>2026-09-30</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金关于重要现金流提供方租赁合同变动的公告</td><td>2026-09-24</td><td class="mono">链接</td></tr><tr><td>分红</td><td class="t">汇添富基金管理股份有限公司关于汇添富上海地产封闭式商业不动产证券投资基金收益分配的公</td><td>2026-09-02</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金关于不动产项目经营情况的公告</td><td>2026-07-04</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金关于原始权益人基金份额增持计划的公告</td><td>2026-06-25</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金基金产品资料概要更新</td><td>2026-06-19</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金基金经理变更公告</td><td>2026-06-19</td><td class="mono">链接</td></tr><tr><td>招募书</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金更新招募说明书(2026年6月19日更新)</td><td>2026-06-19</td><td class="mono">本地 ✓</td></tr><tr><td>其他</td><td class="t">汇添富基金管理股份有限公司关于汇添富上海地产封闭式商业不动产证券投资基金做市商的公告</td><td>2026-06-18</td><td class="mono">链接</td></tr><tr><td>其他</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金上市交易提示性公告</td><td>2026-06-18</td><td class="mono">链接</td></tr><tr><td>上市公告</td><td class="t">汇添富上海地产封闭式商业不动产证券投资基金上市交易公告书</td><td>2026-06-11</td><td class="mono">链接</td></tr></tbody></table>
+</div>
+
+<div class="card"><h3>其他结构化数据</h3>
+<div style="margin:4px 0 10px">事件流：<span class="chip">上市 2</span><span class="chip">分红 1</span><span class="chip">发售 4</span><span class="chip">招募书 7</span></div>
+<div style="margin:4px 0">份额：<span class="chip">期末份额 10.00 亿份</span><span class="chip">战配限售 7.00 亿份</span></div>
+<div class="foot" style="margin-top:10px">
+<span class="tag">口径</span>“数字可溯源”指该指标在对应 PDF 中检索到原文并返回页码，不是人工核对结论。<br>
+<span class="tag">已知偏差</span>金额类指标库内按“亿元、4 位小数”存储，原文多为“元、精确到分”，末位四舍五入后可能检索不到（如收入 49,927,491.59 元 → 0.4993 亿），故 13 项中 11 项可直接定位。<br>
+<span class="tag">边界</span>只覆盖本基金；行情来自东财聚合源，公告经东财镜像，对外引用需回溯交易所原始披露。
+</div></div>
+</div></body></html>

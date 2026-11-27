@@ -1,0 +1,17 @@
+{
+  "snapshot_date": "20261127",
+  "counts": {
+    "reit_fund": 143,
+    "reit_doc": 10403,
+    "reit_asset": 196,
+    "reit_asset_hist": 561,
+    "reit_fin": 322,
+    "reit_ops": 322,
+    "reit_forecast": 56,
+    "reit_share": 106,
+    "reit_valuation": 65,
+    "reit_event": 2230,
+    "reit_index": 1251,
+    "reit_quote": 56029
+  }
+}

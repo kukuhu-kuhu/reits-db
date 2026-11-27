@@ -1,0 +1,17 @@
+# 运行产物与私有数据（不入库）
+db/reits.db
+db/reits.db-shm
+db/reits.db-wal
+backup/
+数据/pdf/
+logs/
+微信推送_20261105/
+模板.json
+
+# 临时与系统
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+test_*.db
+/tmp/
